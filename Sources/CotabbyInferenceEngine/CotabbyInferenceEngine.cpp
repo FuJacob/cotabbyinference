@@ -323,7 +323,7 @@ struct CotabbyInferenceEngine::Impl {
 
         if (cfg.repetition_penalty > 1.0f) {
             auto* pen = llama_sampler_init_penalties(
-                64, cfg.repetition_penalty, 0.0f, 0.0f
+                llama_vocab_n_tokens(vocab), 64, cfg.repetition_penalty, 0.0f, 0.0f
             );
             if (pen) llama_sampler_chain_add(chain, pen);
         }
@@ -536,8 +536,7 @@ EngineStatus CotabbyInferenceEngine::loadModel(const char* path, int gpu_layers,
 
     auto model_params = llama_model_default_params();
     model_params.n_gpu_layers = gpu_layers;
-    model_params.use_mmap = true;
-    model_params.use_mlock = false;
+    model_params.load_mode = LLAMA_LOAD_MODE_MMAP;
 
     impl_->model = llama_model_load_from_file(path, model_params);
     if (!impl_->model) {
