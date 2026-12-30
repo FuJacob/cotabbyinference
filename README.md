@@ -44,7 +44,7 @@ sequence.
 
 The package contains:
 
-- `llama-cpp`: checksum-pinned binary build `b9310`;
+- `llama-cpp`: checksum-pinned binary build `b13808`;
 - `CotabbyInferenceEngine`: the C++ library imported by Cotabby through Swift C++ interop;
 - `CotabbyInferenceTests`: no-model contract tests and optional GGUF-backed integration tests.
 

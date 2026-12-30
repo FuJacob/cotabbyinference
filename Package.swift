@@ -14,8 +14,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "llama-cpp",
-            url: "https://github.com/ggml-org/llama.cpp/releases/download/b9310/llama-b9310-xcframework.zip",
-            checksum: "e2411e2e1a875d38d7e1cd478ea5ba2db1b70817bcd36c624f2e952fd017eb83"
+            url: "https://github.com/ggml-org/llama.cpp/releases/download/b13808/llama-b13808-xcframework.zip",
+            checksum: "fac3002e4a617f879478f0cd971ccd41ca360709219239fa319508d2318f4062"
         ),
         .target(
             name: "CotabbyInferenceEngine",
